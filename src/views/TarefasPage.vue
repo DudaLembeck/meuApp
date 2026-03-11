@@ -14,6 +14,10 @@
         </ion-toolbar>
       </ion-header>
 
+     div<ion-button  @click='router.push("/home")'>
+        Voltar
+      </ion-button>
+
 
      <ion-input label="Digite a Tarefa"  v-model="tarefa">
 
@@ -28,7 +32,7 @@
       <ion-item v-for="(t, index) in tarefas" :key="index">
         {{ t }}
 
-         <ion-button color="danger"  @click="apagarTarefa(index)"> Apagar </ion-button>
+         <div class="botao-eliminar"><ion-button color="danger"  @click="apagarTarefa(index)"> Apagar </ion-button></div>
       </ion-item>
     </ion-list>
 
@@ -39,6 +43,7 @@
 </template>
 
 <script setup lang="ts">
+import router from '@/router';
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButton, IonInput, IonList, IonItem } from '@ionic/vue';
 
 import { ref } from 'vue' 
@@ -62,7 +67,8 @@ function AdicionarTarefa() {
 
 </script>
 
-
 <style scoped >
-
+.botao-eliminar {
+  margin-left: 50px;
+}
 </style>
