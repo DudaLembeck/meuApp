@@ -14,16 +14,17 @@
         </ion-toolbar>
       </ion-header>
 
-     div<ion-button  @click='router.push("/home")'>
+     <ion-button   @click='router.push("/home")'>
         Voltar
       </ion-button>
+
 
 
      <ion-input label="Digite a Tarefa"  v-model="tarefa">
 
      </ion-input>
 
-     <ion-button @click="AdicionarTarefa()">
+     <ion-button @click="AdicionarTarefa()" color="success">
       Adicionar Tarefa
      </ion-button>
 
@@ -71,4 +72,5 @@ function AdicionarTarefa() {
 .botao-eliminar {
   margin-left: 50px;
 }
+
 </style>
