@@ -15,28 +15,43 @@
       </ion-header>
 
      <ion-button   @click='router.push("/home")'>
-        Voltar
+        Voltar 
       </ion-button>
 
-
-
-     <ion-input label="Digite a Tarefa"  v-model="tarefa">
+<ion-card>
+  <IonCardHeader>
+     <IonCardTitle>Digite sua Tarefa</IonCardTitle>
+  </IonCardHeader>
+  <IonCardContent>
+    <ion-input label="Digite a Tarefa"  v-model="tarefa">
 
      </ion-input>
-
      <ion-button @click="AdicionarTarefa()" color="success">
       Adicionar Tarefa
+      <ion-icon :icon="addOutline"></ion-icon>
      </ion-button>
+</IonCardContent>
+</ion-card>
 
+<ion-card>
+  <IonCardHeader>
+     <IonCardTitle>Aqui estão suas Tarefas</IonCardTitle>
+  </IonCardHeader>
 
+  <IonCardContent>
     <ion-list>
       <ion-item v-for="(t, index) in tarefas" :key="index">
         {{ t }}
 
-         <div class="botao-eliminar"><ion-button color="danger"  @click="apagarTarefa(index)"> Apagar </ion-button></div>
+         <div class="botao-eliminar">
+          <ion-button color="danger"  @click="apagarTarefa(index)"> Apagar 
+             <ion-icon :icon="trashOutline"></ion-icon>
+          </ion-button>
+        </div>
       </ion-item>
     </ion-list>
-
+  </IonCardContent>
+</ion-card>
      <p v-if="tarefas.length === 0"> Sem tarefas no momento!</p>
 
  </ion-content>
@@ -45,7 +60,11 @@
 
 <script setup lang="ts">
 import router from '@/router';
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButton, IonInput, IonList, IonItem } from '@ionic/vue';
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButton, IonInput, IonList, IonItem, IonCard, IonCardContent, IonCardHeader, IonCardTitle  } from '@ionic/vue'; 
+import { IonIcon } from '@ionic/vue'
+import {
+addOutline, trashOutline,
+} from 'ionicons/icons'
 
 import { ref } from 'vue' 
 const tarefa = ref("")

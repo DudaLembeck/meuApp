@@ -1,2 +1,67 @@
 /* For information on how to create your own theme, please refer to:
 http://ionicframework.com/docs/theming/ */
+:root {
+	--ion-color-primary: #febeed;
+	--ion-color-primary-rgb: 254,190,237;
+	--ion-color-primary-contrast: #000000;
+	--ion-color-primary-contrast-rgb: 0,0,0;
+	--ion-color-primary-shade: #e0a7d1;
+	--ion-color-primary-tint: #fec5ef;
+
+	--ion-color-secondary: #d12ecc;
+	--ion-color-secondary-rgb: 209,46,204;
+	--ion-color-secondary-contrast: #000000;
+	--ion-color-secondary-contrast-rgb: 0,0,0;
+	--ion-color-secondary-shade: #b828b4;
+	--ion-color-secondary-tint: #d643d1;
+
+	--ion-color-tertiary: #001eff;
+	--ion-color-tertiary-rgb: 0,30,255;
+	--ion-color-tertiary-contrast: #ffffff;
+	--ion-color-tertiary-contrast-rgb: 255,255,255;
+	--ion-color-tertiary-shade: #001ae0;
+	--ion-color-tertiary-tint: #1a35ff;
+
+	--ion-color-success: #85ffa5;
+	--ion-color-success-rgb: 133,255,165;
+	--ion-color-success-contrast: #000000;
+	--ion-color-success-contrast-rgb: 0,0,0;
+	--ion-color-success-shade: #75e091;
+	--ion-color-success-tint: #91ffae;
+
+	--ion-color-warning: #00e1ff;
+	--ion-color-warning-rgb: 0,225,255;
+	--ion-color-warning-contrast: #000000;
+	--ion-color-warning-contrast-rgb: 0,0,0;
+	--ion-color-warning-shade: #00c6e0;
+	--ion-color-warning-tint: #1ae4ff;
+
+	--ion-color-danger: #ff4d5b;
+	--ion-color-danger-rgb: 255,77,91;
+	--ion-color-danger-contrast: #000000;
+	--ion-color-danger-contrast-rgb: 0,0,0;
+	--ion-color-danger-shade: #e04450;
+	--ion-color-danger-tint: #ff5f6b;
+
+	--ion-color-light: #f6f8fc;
+	--ion-color-light-rgb: 246,248,252;
+	--ion-color-light-contrast: #000000;
+	--ion-color-light-contrast-rgb: 0,0,0;
+	--ion-color-light-shade: #d8dade;
+	--ion-color-light-tint: #f7f9fc;
+
+	--ion-color-medium: #5f5f5f;
+	--ion-color-medium-rgb: 95,95,95;
+	--ion-color-medium-contrast: #ffffff;
+	--ion-color-medium-contrast-rgb: 255,255,255;
+	--ion-color-medium-shade: #545454;
+	--ion-color-medium-tint: #6f6f6f;
+
+	--ion-color-dark: #2f2f2f;
+	--ion-color-dark-rgb: 47,47,47;
+	--ion-color-dark-contrast: #ffffff;
+	--ion-color-dark-contrast-rgb: 255,255,255;
+	--ion-color-dark-shade: #292929;
+	--ion-color-dark-tint: #444444;
+
+}
