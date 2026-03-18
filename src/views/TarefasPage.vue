@@ -15,9 +15,8 @@
       </ion-header>
 
      <ion-button   @click='router.push("/home")'>
-        Voltar
+        Voltar 
       </ion-button>
-
 
 
      <ion-input label="Digite a Tarefa"  v-model="tarefa">
@@ -26,6 +25,7 @@
 
      <ion-button @click="AdicionarTarefa()" color="success">
       Adicionar Tarefa
+      <ion-icon :icon="addOutline"></ion-icon>
      </ion-button>
 
 
@@ -33,7 +33,11 @@
       <ion-item v-for="(t, index) in tarefas" :key="index">
         {{ t }}
 
-         <div class="botao-eliminar"><ion-button color="danger"  @click="apagarTarefa(index)"> Apagar </ion-button></div>
+         <div class="botao-eliminar">
+          <ion-button color="danger"  @click="apagarTarefa(index)"> Apagar 
+             <ion-icon :icon="trashOutline"></ion-icon>
+          </ion-button>
+        </div>
       </ion-item>
     </ion-list>
 
@@ -45,7 +49,11 @@
 
 <script setup lang="ts">
 import router from '@/router';
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButton, IonInput, IonList, IonItem } from '@ionic/vue';
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButton, IonInput, IonList, IonItem,  } from '@ionic/vue'; 
+import { IonIcon } from '@ionic/vue'
+import {
+addOutline, trashOutline,
+} from 'ionicons/icons'
 
 import { ref } from 'vue' 
 const tarefa = ref("")
