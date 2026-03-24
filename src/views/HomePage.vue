@@ -33,13 +33,9 @@ import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButton } from 
 
 <style scoped>
 
-#btn {
-  background-color: brown;
-}
 
 #container {
   text-align: center;
-  
   position: absolute;
   left: 0;
   right: 0;

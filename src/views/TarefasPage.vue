@@ -14,7 +14,7 @@
         </ion-toolbar>
       </ion-header>
 
-     <ion-button   @click='router.push("/home")'>
+     <ion-button  @click='router.push("/home")'>
         Voltar 
       </ion-button>
 
