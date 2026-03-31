@@ -33,7 +33,7 @@
 
 <script setup lang='ts'>
 
-import { IonIcon } from '@ionic/vue'
+    import { IonIcon } from '@ionic/vue'
     import {
     checkmarkCircle, trashOutline, ellipseOutline
     } from 'ionicons/icons'

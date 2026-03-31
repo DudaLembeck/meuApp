@@ -1,89 +1,113 @@
 <template>
+  <IonPage>
+    <IonHeader>
+      <IonToolbar>
+        <IonButtons slot="start">
+          <IonBackButton defaultHref="/home" />
+        </IonButtons>
+        <IonTitle>Tarefas</IonTitle>
+      </IonToolbar>
+    </IonHeader>
 
-  <ion-page>
-    <ion-header :translucent="true">
-      <ion-toolbar>
-        <ion-title>Tarefas</ion-title>
-      </ion-toolbar>
-    </ion-header>
-
-    <ion-content :fullscreen="true">
-      <ion-header collapse="condense">
-        <ion-toolbar>
-          <ion-title size="large">Tarefas</ion-title>
-        </ion-toolbar>
-      </ion-header>
-
-     <ion-button  @click='router.push("/home")'>
-        Voltar 
-      </ion-button>
-
-<ion-card>
-  <IonCardHeader>
-     <IonCardTitle>Digite sua Tarefa</IonCardTitle>
-  </IonCardHeader>
-  <IonCardContent>
-    <ion-input label="Digite a Tarefa"  v-model="tarefa">
-
-     </ion-input>
-     <ion-button @click="AdicionarTarefa()" color="success">
-      Adicionar Tarefa
-      <ion-icon :icon="addOutline"></ion-icon>
-     </ion-button>
-</IonCardContent>
-</ion-card>
-
-<ion-card>
-  <IonCardHeader>
-     <IonCardTitle>Aqui estão suas Tarefas</IonCardTitle>
-  </IonCardHeader>
-
-  <IonCardContent>
-    <ion-list>
-      <ion-item v-for="(t, index) in tarefas" :key="index">
-        {{ t }}
-
-         <div class="botao-eliminar">
-          <ion-button color="danger"  @click="apagarTarefa(index)"> Apagar 
-             <ion-icon :icon="trashOutline"></ion-icon>
-          </ion-button>
-        </div>
-      </ion-item>
-    </ion-list>
-  </IonCardContent>
-</ion-card>
-     <p v-if="tarefas.length === 0"> Sem tarefas no momento!</p>
-
- </ion-content>
-  </ion-page>
+    <ion-button id="btn" @click='router.push("/home")'>
+      VOLTAR
+    </ion-button>
+ 
+    <IonContent class="ion-padding">
+      <IonCard>
+        <IonCardHeader>
+          <IonCardTitle>Nova Tarefa</IonCardTitle>
+        </IonCardHeader>
+ 
+        <IonCardContent>
+          <IonItem>
+            <IonInput
+              v-model="novaTarefa"
+              placeholder="Digite uma nova tarefa"
+            />
+          </IonItem>
+ 
+          <IonButton expand="block" @click="adicionarNova">
+            <IonIcon slot="start" :icon="addOutline" />
+            Adicionar
+          </IonButton>
+        </IonCardContent>
+      </IonCard>
+ 
+      <IonCard>
+        <IonCardHeader>
+          <IonCardTitle>Buscar e filtrar</IonCardTitle>
+        </IonCardHeader>
+ 
+        <IonCardContent>
+          <IonItem>
+            <IonInput
+              v-model="busca"
+              placeholder="Buscar tarefa"
+            />
+          </IonItem>
+ 
+          <IonSegment v-model="filtroAtivo">
+            <IonSegmentButton value="todas">
+              <IonLabel>Todas</IonLabel>
+            </IonSegmentButton>
+ 
+            <IonSegmentButton value="pendentes">
+              <IonLabel>Pendentes</IonLabel>
+            </IonSegmentButton>
+ 
+            <IonSegmentButton value="feitas">
+              <IonLabel>Feitas</IonLabel>
+            </IonSegmentButton>
+          </IonSegment>
+ 
+          <p>Pendentes: {{ totalPendentes }}</p>
+        </IonCardContent>
+      </IonCard>
+ 
+      <p v-if="filtradas.length === 0">
+        Nenhuma tarefa encontrada.
+      </p>
+ 
+      <CardTarefa
+        v-for="tarefa in filtradas"
+        :key="tarefa.id"
+        :tarefa="tarefa"
+        @remover="remover"
+        @concluir="concluir"
+      />
+    </IonContent>
+  </IonPage>
 </template>
 
 <script setup lang="ts">
 import router from '@/router';
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButton, IonInput, IonList, IonItem, IonCard, IonCardContent, IonCardHeader, IonCardTitle  } from '@ionic/vue'; 
+import { IonContent, IonButtons, IonBackButton, IonLabel, IonHeader, IonPage, IonTitle, IonToolbar, IonButton, IonInput, IonItem, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonSegment, IonSegmentButton  } from '@ionic/vue'; 
 import { IonIcon } from '@ionic/vue'
 import {
-addOutline, trashOutline,
+addOutline, 
 } from 'ionicons/icons'
 
 import { ref } from 'vue' 
-const tarefa = ref("")
-const tarefas = ref<string[]>([])
-
-
-function apagarTarefa(index:number) {
-  tarefas.value.splice(index, 1)
+import { useTarefas } from '../composables/useTarefas'
+import CardTarefa from "../components/CardTarefa.vue";
+ 
+const {
+  busca,
+  filtroAtivo,
+  filtradas,
+  totalPendentes,
+  adicionar,
+  remover,
+  concluir
+} = useTarefas()
+ 
+const novaTarefa = ref('')
+ 
+function adicionarNova() {
+  adicionar(novaTarefa.value)
+  novaTarefa.value = ''
 }
-
-function AdicionarTarefa() {
-  if (tarefa.value.trim() === "") return
-
-  tarefas.value.push(tarefa.value)
-  tarefa.value = ""
-}
-
-
-
 
 </script>
 
